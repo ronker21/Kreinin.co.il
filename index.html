@@ -18,7 +18,7 @@
     background: #f4f4f4;
     font-family: Arial, sans-serif;
     color: #333;
-    overflow: hidden;
+    overflow-x: hidden;
     text-align: center;
   }
   main { position: relative; z-index: 2; padding: 16px; }
@@ -35,9 +35,8 @@
   .links small { color: #888; font-size: 13px; }
   .cat {
     position: fixed; width: 150px; height: 150px; left: 0; top: 0;
-    z-index: 1; pointer-events: none; transition: left .2s, top .2s;
+    z-index: 1; pointer-events: none; visibility: hidden;
   }
-  @media (prefers-reduced-motion: reduce) { .cat { transition: none; } }
 </style>
 </head>
 <body>
@@ -54,27 +53,35 @@
   (function () {
     var cat = document.getElementById('cat');
     var content = document.getElementById('content');
-    var SIZE = 150, PAD = 12;
-    function overlaps(x, y, r) {
-      return x < r.right + PAD && x + SIZE > r.left - PAD &&
-             y < r.bottom + PAD && y + SIZE > r.top - PAD;
+    var MAX = 150, MIN = 70, PAD = 12;
+    // Free bands around the text block: above, below, left, right.
+    function regions() {
+      var r = content.getBoundingClientRect();
+      var W = window.innerWidth, H = window.innerHeight;
+      return [
+        { x: 0, y: 0, w: W, h: r.top - PAD },
+        { x: 0, y: r.bottom + PAD, w: W, h: H - r.bottom - PAD },
+        { x: 0, y: 0, w: r.left - PAD, h: H },
+        { x: r.right + PAD, y: 0, w: W - r.right - PAD, h: H }
+      ];
     }
     function moveCat() {
-      var r = content.getBoundingClientRect();
-      var maxX = Math.max(0, window.innerWidth - SIZE);
-      var maxY = Math.max(0, window.innerHeight - SIZE);
-      var x, y, tries = 0;
-      do {
-        x = Math.random() * maxX;
-        y = Math.random() * maxY;
-      } while (overlaps(x, y, r) && ++tries < 50);
-      // Small screens may have no free spot; hide the cat rather than cover the links.
-      cat.style.visibility = overlaps(x, y, r) ? 'hidden' : 'visible';
-      cat.style.left = x + 'px';
-      cat.style.top = y + 'px';
+      var fits = [], best = 0;
+      regions().forEach(function (g) { best = Math.max(best, Math.min(MAX, g.w, g.h)); });
+      if (best < MIN) { cat.style.visibility = 'hidden'; return; }
+      // Use the biggest size that fits somewhere, then pick among regions that hold it.
+      var size = Math.floor(best);
+      regions().forEach(function (g) { if (g.w >= size && g.h >= size) fits.push(g); });
+      var g = fits[Math.floor(Math.random() * fits.length)];
+      cat.style.width = cat.style.height = size + 'px';
+      cat.style.left = (g.x + Math.random() * (g.w - size)) + 'px';
+      cat.style.top = (g.y + Math.random() * (g.h - size)) + 'px';
+      cat.style.visibility = 'visible';
     }
     moveCat();
     setInterval(moveCat, 1000);
+    window.addEventListener('resize', moveCat);
+    window.addEventListener('scroll', moveCat, { passive: true });
   })();
 </script>
 </body>
