@@ -63,10 +63,10 @@ li.new{border-color:var(--ok);background:var(--ok-bg)}
   </section>
 
   <section class="card">
-    <span class="label" id="whoLabel">מי מוסיף?</span>
+    <span class="label" id="whoLabel">למי להוסיף?</span>
     <div class="who" role="group" aria-labelledby="whoLabel">
-      <button type="button" data-who="dad" aria-pressed="false">אבא</button>
-      <button type="button" data-who="mom" aria-pressed="false">אמא</button>
+      <button type="button" data-who="dad" aria-pressed="false">אנטולי</button>
+      <button type="button" data-who="mom" aria-pressed="false">בלה</button>
     </div>
 
     <form id="form" autocomplete="off">
@@ -89,7 +89,7 @@ li.new{border-color:var(--ok);background:var(--ok-bg)}
 (function () {
   'use strict';
   var API = 'https://script.google.com/macros/s/AKfycbyvi6EnUM9qIdPLZXRJAKwIQOtqP7i__6h7j0bUI502m0zx8HiCHBtFViC0t2zYnYeH/exec';
-  var NAMES = { dad: 'אבא', mom: 'אמא' };
+  var NAMES = { dad: 'אנטולי', mom: 'בלה' };
 
   var $ = function (id) { return document.getElementById(id); };
   var form = $('form'), input = $('word'), addBtn = $('addBtn'), msg = $('msg');
@@ -122,7 +122,7 @@ li.new{border-color:var(--ok);background:var(--ok-bg)}
     var ul = $('list'), title = $('listTitle');
     ul.textContent = '';
     var words = who ? state[who].slice().reverse() : state.dad.concat(state.mom).reverse();
-    title.textContent = (who ? 'המילים של ' + NAMES[who] : 'כל המילים') + ' (' + words.length + ')';
+    title.textContent = (who ? 'איזה מילים יש כבר על ' + NAMES[who] : 'כל המילים') + ' (' + words.length + ')';
     words.forEach(function (w) {
       var li = document.createElement('li');
       li.textContent = w;
@@ -219,7 +219,7 @@ li.new{border-color:var(--ok);background:var(--ok-bg)}
     if (busy) return;
     var word = input.value.trim();
     if (!word) return;
-    if (!who) { showMsg('bad', 'קודם בחרו מי מוסיף: אבא או אמא.'); return; }
+    if (!who) { showMsg('bad', 'קודם בחרו למי להוסיף: אנטולי או בלה.'); return; }
     if (!apiReady()) { showMsg('bad', 'הדף עוד לא מחובר לגיליון.'); return; }
     hideMsg();
     send(word, false);
