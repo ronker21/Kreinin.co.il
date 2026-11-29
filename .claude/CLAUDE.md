@@ -11,10 +11,12 @@ Static site, no build step, no package.json. Deployed by **GitHub Pages from `ma
 
 | Path | What |
 |---|---|
-| `/` `index.html` + `pricing*.html`, `privacy.html`, `accessibility.html`, `thanks.html` | Ron's freelance business site (Hebrew, RTL): Excel tools/models for self-employed people. Shared `fonts.css`, `legal.css`, self-hosted Heebo/Assistant fonts (`font-*.woff2`). |
+| `/` `index.html` | "This is Ron's" personal page: wandering cat GIF (hotlinked from Giphy), contact email, links to `/yomhaiati/` and `/gold/`. Add new public sub-pages here. |
+| `pricing*.html`, `privacy.html`, `accessibility.html`, `thanks.html` | Pages of the paused freelance business site (Hebrew, RTL). Still live. Its landing page is parked in `.backlog/business-site/` (not published). |
+| `/elias.html` | Private family page (noindex) — deliberately NOT linked from `/`. |
 | `/yomhaiati/` | "הלוח המרוקאי" — humorous daily-animal calendar (Hebrew). |
 | `/gold/` | GoldCalc — English gold-value calculator (port of a Swift app). See `gold/README.md`. |
-| `sitemap.xml`, `robots.txt` | SEO. Sitemap currently lists only `/`, `pricing.html`, `pricing-guide.html`. |
+| `sitemap.xml`, `robots.txt` | SEO. Sitemap lists `/`, `/yomhaiati/`, `/gold/`, and the two pricing pages. |
 
 ## /yomhaiati — how it actually works
 - `app.js`: `animals` (24, each with emoji + grammatical gender m/f) × `variants`
@@ -52,7 +54,7 @@ Static site, no build step, no package.json. Deployed by **GitHub Pages from `ma
 - Ask Ron before touching DNS/Cloudflare; a mistake there takes the whole domain down.
 
 ## Known open items
-- `/yomhaiati/` and `/gold/` missing from `sitemap.xml`.
+- Pricing pages still live and still pitch the paused business ("/#contact" CTAs now land on the cat page). Decide: keep, noindex, or park them too.
 - `readings.js` is ~900 KB raw / ~210 KB gzip loaded up front on mobile; could split per
   combo if load time matters. Not urgent.
 - `?v=` cache-busting is manual — candidate for automation (e.g. content hash).
